@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>義守大學尿布顯示系統</title>
+    <style>
+        /*  CSS設定  */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fad482;
+            margin: 0;
+            padding: 0;
+        }
+
+        #sensor-container {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap; /* 讓子元素自動換行 */
+            max-width: 600px; /* 設定容器的最大寬度 */
+            max-height: 300px; /* 設定容器的最大高度 */
+            margin: auto; /* 使容器居中 */
+        }
+
+        #sensor1, #sensor2, #sensor3 {
+            background-color: #ffffff;
+            padding: 20px 60px; /* 內邊距為上 ，右 ，下 ，左  */
+            margin: 5px; /* 外邊距為  像素 */
+            border: 5px solid #ccc; /* 邊框為  像素寬的灰色實線 */
+            border-radius: 5px; /* 圓角半徑為  像素 */
+            flex: 1; /* 使每個感測器卡片具有相同的彈性 */
+        }
+
+        @media (max-width: 600px) {
+            #sensor-container {
+                flex-direction: column;
+                max-width: 100%;
+                max-height: none;
+            }
+
+            #sensor1, #sensor2, #sensor3 {
+                padding: 10px 20px;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 創建一個顯示溫度的元素 -->
+    <p style="color:red;font-size:50px;text-align:center;">義守大學尿布預警系統</p>
+    <p style="color:black;font-size:30px;text-align:center;">尿布濕度狀態</p>
+    <div id="sensor-container">
+        <div id="sensor1"></div>
+        <div id="sensor2"></div>
+        <div id="sensor3"></div>
+    </div>
+
+    <script>
+        // 使用原生 JavaScript 定期更新濕度數據
+        function refreshHumidity() {
+            fetch('http://140.127.196.233/api/sensor') // 替換為你的 API 路由
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('sensor1').textContent = `當前濕度 sensor1: ${data.humidity1}%`;
+                    document.getElementById('sensor2').textContent = `當前濕度 sensor2: ${data.humidity2}%`;
+                    document.getElementById('sensor3').textContent = `當前濕度 sensor3: ${data.humidity3}%`;
+                    console.log('Humidity data:', data);
+                })
+                .catch(error => {
+                    console.error('Error fetching humidity data:', error);
+                });
+        }
+
+        // 頁面加載時刷新一次
+        refreshHumidity();
+
+        // 每隔 1 秒刷新一次
+        setInterval(refreshHumidity, 1000);
+    </script>
+</body>
+</html>
