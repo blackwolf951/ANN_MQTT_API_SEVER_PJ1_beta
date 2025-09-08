@@ -1,3 +1,21 @@
+# ANN_MQTT_API_SEVER_PJ1
+
+## 📖 專案介紹
+智慧尿布系統的 MQTT API Sever，專注於 IoT 資料的即時傳輸與處理，不含 ANN 模型。
+
+## 🛠️ 技術堆疊
+- Python (Flask, Paho-MQTT)
+- ESP32 / IoT 裝置
+
+## ✨ 功能特色
+- 即時資料傳輸
+- API 提供 JSON 輸出
+- 穩定可靠的伺服器設計
+
+---
+
+
+
 # school_web_mqtt_api_sever_isu
 
 A new Flutter project.
