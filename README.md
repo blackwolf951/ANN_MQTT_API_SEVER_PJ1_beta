@@ -1,18 +1,33 @@
-# ANN_MQTT_API_SEVER_PJ1
+# MQTT API Web Server with ESP32
 
-## 📖 專案介紹
-智慧尿布系統的 MQTT API Sever，專注於 IoT 資料的即時傳輸與處理，不含 ANN 模型。
+## 專案介紹
+此專案以 **ESP32** 為核心，利用 **MQTT 協定**進行感測資料傳輸，並建立 API Server 供應前端或 Web 即時監控。  
+此架構可應用於 **智慧尿布監控系統** 或其他醫療照護 IoT 應用。
 
-## 🛠️ 技術堆疊
-- Python (Flask, Paho-MQTT)
-- ESP32 / IoT 裝置
+## 技術堆疊
+- 硬體：ESP32
+- 通訊：MQTT
+- 後端：Dart API Server
+- 前端：Flutter
+- 資料格式：JSON
+- 儲存：SQLite
 
-## ✨ 功能特色
-- 即時資料傳輸
-- API 提供 JSON 輸出
-- 穩定可靠的伺服器設計
+## 功能
+- ESP32 收集濕度/環境資料並上傳 MQTT
+- API Server 轉換訊息並提供 JSON
+- Flutter App 即時顯示資料與提醒通知
+- 支援本地端與遠端監控
 
----
+## 系統架構
+ESP32 → MQTT Broker → API Server → Flutter App
+
+## 成果展示
+- [系統架構圖]
+- [Demo 影片連結]
+
+## 開發心得
+透過此專案，學會整合 **硬體、通訊、後端與前端**，建立完整 IoT 解決方案。
+
 
 
 
